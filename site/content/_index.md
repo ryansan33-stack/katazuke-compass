@@ -3,7 +3,7 @@ title: "かたづけコンパス"
 ---
 
 <div class="flex flex-col sm:flex-row items-center gap-8 not-prose">
-  <img src="/images/brand/hero.jpg" alt="観葉植物とギターを置いた部屋で、衣類や収納ボックスを整理したクローゼット" class="w-48 shrink-0 rounded-lg object-cover sm:w-56" />
+  <img src="/images/brand/hero.jpg" alt="観葉植物とギターを置いた部屋で、衣類や収納ボックスを整理したクローゼット" class="aspect-[2/1] w-full rounded-lg object-cover sm:w-56 sm:shrink-0" />
   <div class="text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
     <p class="mb-3">「かたづけコンパス」は、トランクルーム・レンタル収納の比較や、遺品整理・ゴミ屋敷清掃など、「家の片付け」にまつわる悩みを、料金や条件を比較しながら解説するブログです。</p>
     <p>トランクルームの選び方・料金相場から、サービスごとの料金・評判まで、公式サイトで確認した情報をもとに整理しています。</p>
