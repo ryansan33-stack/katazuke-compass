@@ -4,6 +4,8 @@ module.exports = {
     "./content/**/*.{html,md}",
     "./themes/congo/layouts/**/*.html",
     "./themes/congo/content/**/*.{html,md}",
+    "../../layouts/**/*.html",
+    "../../content/**/*.{html,md}",
   ],
   darkMode: "class",
   theme: {

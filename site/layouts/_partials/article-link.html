@@ -1,0 +1,94 @@
+<article
+  class="group mb-5 flex flex-col gap-4 overflow-hidden rounded-xl border border-neutral-200 bg-neutral p-4 shadow-sm transition-shadow hover:shadow-md dark:border-neutral-700 dark:bg-neutral-800/40 sm:flex-row sm:gap-5 sm:p-5"
+>
+  {{- $images := $.Resources.ByType "image" }}
+  {{- $thumbnail := $images.GetMatch (.Params.thumbnail | default "*thumb*") }}
+  {{- $feature := $images.GetMatch (.Params.feature | default "*feature*") | default $thumbnail }}
+  {{- with $feature }}
+    <div class="-mx-4 -mt-4 sm:m-0 sm:flex-none">
+      <a
+        href="{{ with $.Params.externalUrl }}
+          {{ . }}
+        {{ else }}
+          {{ $.Permalink }}
+        {{ end }}"
+        aria-label="{{ $.Title | emojify }}"
+        class="block aspect-video w-full overflow-hidden rounded-t-xl bg-primary-50 dark:bg-neutral-700/60 sm:w-40 sm:rounded-lg"
+      >
+        {{ if eq .MediaType.SubType "svg" }}
+          <img
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "" }}"
+            class="h-full w-full object-contain p-2"
+            src="{{ .Permalink }}"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}
+              loading="lazy"
+            {{ end }}
+          />
+        {{ else }}
+          <img
+            alt="{{ $.Params.featureAlt | default $.Params.thumbnailAlt | default "" }}"
+            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            srcset="
+              {{- (.Fill "320x180 smart").Permalink }}
+              320w, {{- (.Fill "640x360 smart").Permalink }} 2x"
+            src="{{ (.Fill "320x180 smart").Permalink }}"
+            width="320"
+            height="180"
+            {{ if $.Site.Params.enableImageLazyLoading | default true }}
+              loading="lazy"
+            {{ end }}
+          />
+        {{ end }}
+      </a>
+    </div>
+  {{- end }}
+  <div class="min-w-0 flex-1">
+    <h3 class="flex items-center text-xl font-semibold">
+      {{ with .Params.externalUrl }}
+        <div>
+          <a
+            class="text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 dark:text-neutral"
+            href="{{ . }}"
+            target="_blank"
+            rel="external"
+            >{{ $.Title | emojify }}</a
+          >
+          <span
+            class="cursor-default align-top text-xs text-neutral-400 dark:text-neutral-500"
+            title="{{ i18n "list.externalurl_title" }}"
+          >
+            <span class="rtl:hidden">&#8599;</span>
+            <span class="ltr:hidden">&#8598;</span>
+          </span>
+        </div>
+      {{ else }}
+        <a
+          class="text-neutral-800 decoration-primary-500 hover:underline hover:underline-offset-2 dark:text-neutral"
+          href="{{ .Permalink }}"
+          >{{ .Title | emojify }}</a
+        >
+      {{ end }}
+      {{ if and .Draft .Site.Params.article.showDraftLabel }}
+        <div class="ms-2">
+          {{ partial "badge.html" (i18n "article.draft" | emojify) }}
+        </div>
+      {{ end }}
+      {{ if templates.Exists "_partials/extend-article-link.html" }}
+        {{ partial "extend-article-link.html" . }}
+      {{ end }}
+    </h3>
+    <div class="text-sm text-neutral-500 dark:text-neutral-400">
+      {{ partial "article-meta.html" . }}
+    </div>
+    {{ if .Params.showSummary | default (.Site.Params.list.showSummary | default false) }}
+      <div class="prose line-clamp-3 py-1 text-[0.95rem] dark:prose-invert sm:line-clamp-2">
+        {{ .Summary | emojify }}
+      </div>
+    {{ end }}
+    <a
+      href="{{ .Permalink }}"
+      class="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-secondary-600 hover:text-secondary-700 dark:text-secondary-400 dark:hover:text-secondary-300"
+      >続きを読む<span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span></a
+    >
+  </div>
+</article>
