@@ -45,7 +45,7 @@ params:
   enableSearch: false
 
   header:
-    layout: basic
+    layout: hybrid
     logo: "images/brand/logo.png"
     logoDark: "images/brand/logo-dark.png"
     showTitle: true
