@@ -56,7 +56,7 @@ params:
     recentLimit: 10
 
   article:
-    showDate: true
+    showDate: false
     showAuthor: false
     showBreadcrumbs: true
     showReadingTime: true
