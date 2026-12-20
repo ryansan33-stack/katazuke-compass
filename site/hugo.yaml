@@ -46,6 +46,7 @@ params:
   header:
     layout: basic
     logo: "images/brand/logo.png"
+    logoDark: "images/brand/logo-dark.png"
     showTitle: true
 
   homepage:
