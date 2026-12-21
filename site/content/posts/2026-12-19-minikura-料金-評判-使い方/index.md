@@ -1,5 +1,5 @@
 ---
-title: "minikuraの料金・評判・使い方｜寺田倉庫運営の宅配型トランクルーム"
+title: "minikuraの料金・評判・使い方を解説"
 date: 2026-12-19T00:00:00+09:00
 draft: false
 categories: ["トランクルーム"]
