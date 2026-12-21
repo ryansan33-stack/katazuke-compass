@@ -1,5 +1,6 @@
 ---
 images: ["images/brand/hero.jpg"]
+description: "トランクルーム・レンタル収納の料金相場やサービス比較、遺品整理・ゴミ屋敷清掃など「家の片付け」の悩みを、料金や条件を比較しながら解説するブログです。"
 ---
 
 <div class="flex flex-col sm:flex-row items-center gap-8 not-prose">
