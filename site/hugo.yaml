@@ -19,6 +19,9 @@ languages:
     languageName: "日本語"
     title: "かたづけコンパス"
     weight: 1
+    params:
+      author:
+        name: "Katazuke-compass"
 
 markup:
   goldmark:
