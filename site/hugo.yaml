@@ -50,6 +50,7 @@ params:
   defaultAppearance: light
   autoSwitchAppearance: true
   enableSearch: false
+  images: ["images/brand/hero.jpg"]
 
   header:
     layout: hybrid

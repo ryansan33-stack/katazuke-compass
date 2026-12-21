@@ -1,4 +1,5 @@
 ---
+images: ["images/brand/hero.jpg"]
 ---
 
 <div class="mt-8 flex flex-col sm:mt-12 sm:flex-row items-center gap-8 not-prose">
