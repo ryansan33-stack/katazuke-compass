@@ -49,6 +49,7 @@ params:
     logo: "images/brand/logo.png"
     logoDark: "images/brand/logo-dark.png"
     showTitle: true
+    tagline: "トランクルーム・収納の比較サイト"
 
   homepage:
     layout: page

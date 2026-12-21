@@ -1,30 +1,27 @@
 <header
-  class="-mx-6 bg-neutral-800 px-6 py-5 font-semibold text-neutral shadow-sm print:hidden sm:-mx-14 sm:px-14 sm:py-6 md:-mx-24 md:px-24 lg:-mx-32 lg:px-32"
+  class="-mx-6 border-b border-primary-100 bg-neutral-50 px-6 py-6 font-semibold text-neutral-800 shadow-sm print:hidden sm:-mx-14 sm:px-14 sm:py-8 md:-mx-24 md:px-24 lg:-mx-32 lg:px-32 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral"
 >
   <nav class="flex items-center justify-between">
-    {{/* Site logo/title (always the dark-background logo variant, since this header band is always dark) */}}
+    {{/* Site title (logo icon intentionally omitted here; text-only wordmark) */}}
     <a href="{{ "" | relLangURL }}" class="z-40 flex flex-row items-center">
-      {{- with .Site.Params.header.logo }}
-        {{- $logo := resources.Get ($.Site.Params.header.logoDark | default .) }}
-        {{- with $logo }}
-          <img
-            src="{{ .Permalink }}"
-            width="{{ div .Width 2 }}"
-            height="{{ div .Height 2 }}"
-            class="me-2 max-h-10 max-w-10 object-scale-down object-left"
-            alt="{{ $.Site.Title }}"
-          />
-        {{- end }}
-      {{- end }}
       {{- if .Site.Params.header.showTitle | default true }}
-        <span>{{ .Site.Title | markdownify | emojify }}</span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-serif text-xl tracking-wide text-neutral-900 dark:text-neutral sm:text-2xl"
+            >{{ .Site.Title | markdownify | emojify }}</span
+          >
+          {{- with .Site.Params.header.tagline }}
+            <span class="mt-1 text-[0.65rem] font-normal tracking-[0.2em] text-primary-600 dark:text-primary-400"
+              >{{ . }}</span
+            >
+          {{- end }}
+        </span>
       {{- end }}
     </a>
     {{ if or .Site.Menus.main (.Site.Params.enableSearch | default false) }}
       {{/* Hamburger menu */}}
       <label id="menu-button" for="menu-controller" class="block sm:hidden">
         <input type="checkbox" id="menu-controller" class="hidden" />
-        <div class="cursor-pointer hover:text-primary-300">
+        <div class="cursor-pointer hover:text-primary-600 dark:hover:text-primary-400">
           {{ partial "icon.html" "bars" }}
         </div>
         <div
@@ -52,7 +49,7 @@
                     {{ with .Params.rel }}rel="{{ . }}"{{ end }}
                     {{ with .Params.target }}target="{{ . }}"{{ end }}
                     ><span
-                      class="decoration-primary-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+                      class="transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-400"
                       >{{ .Name | markdownify | emojify }}</span
                     ></a
                   >
@@ -75,8 +72,7 @@
                 title="{{ .Title }}"
                 {{ with .Params.rel }}rel="{{ . }}"{{ end }}
                 {{ with .Params.target }}target="{{ . }}"{{ end }}
-                ><span
-                  class="decoration-neutral group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+                ><span class="transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-400"
                   >{{ .Name | markdownify | emojify }}</span
                 ></a
               >

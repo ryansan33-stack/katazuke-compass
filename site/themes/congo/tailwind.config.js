@@ -68,6 +68,7 @@ module.exports = {
           '"Segoe UI Symbol"',
           '"Noto Color Emoji"',
         ],
+        serif: ['"Noto Serif JP"', "ui-serif", "Georgia", "serif"],
       },
       typography: ({ theme }) => ({
         DEFAULT: {
