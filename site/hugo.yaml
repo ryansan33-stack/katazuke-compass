@@ -40,6 +40,10 @@ menu:
     - name: "このブログについて"
       pageRef: "/about"
       weight: 20
+  footer:
+    - name: "プライバシーポリシー"
+      pageRef: "/privacy"
+      weight: 10
 
 params:
   colorScheme: katazuke
