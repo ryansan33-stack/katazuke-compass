@@ -1,0 +1,19 @@
+/* Fix markdown tables breaking into character-by-character columns on
+   narrow screens: let the table scroll horizontally instead of forcing
+   every cell to wrap, and keep short label columns (the first column of
+   our "確認項目 / 内容" style tables) from wrapping awkwardly. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.prose table :where(th, td) {
+  white-space: normal;
+  min-width: 10em;
+}
+
+.prose table :where(th, td):first-child {
+  white-space: nowrap;
+  min-width: 0;
+}
