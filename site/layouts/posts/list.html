@@ -1,0 +1,124 @@
+{{ define "main" }}
+  {{ $toc := and (.Params.showTableOfContents | default (.Site.Params.list.showTableOfContents | default false)) (in .TableOfContents "<ul") }}
+  <header>
+    {{ if .Params.showBreadcrumbs | default (.Site.Params.list.showBreadcrumbs | default false) }}
+      {{ partial "breadcrumbs.html" . }}
+    {{ end }}
+    <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  </header>
+  <section
+    class="{{ if $toc -}}
+      mt-12
+    {{- else -}}
+      mt-0
+    {{- end }} prose flex max-w-full flex-col dark:prose-invert lg:flex-row"
+  >
+    {{ if $toc }}
+      <div class="order-first px-0 lg:order-last lg:max-w-xs lg:ps-8">
+        <div class="toc ps-5 lg:sticky lg:top-10">
+          {{ partial "toc.html" . }}
+        </div>
+      </div>
+    {{ end }}
+    <div class="min-h-0 min-w-0 max-w-prose grow">
+      {{ .Content | emojify }}
+    </div>
+  </section>
+
+  {{- $groups := slice
+    (dict
+      "id" "basics"
+      "label" "まずは比較・基本を知る"
+      "slugs" (slice
+        "2026-12-17-トランクルーム-比較-おすすめ"
+        "2026-12-18-トランクルーム-料金相場"
+        "2026-12-19-トランクルーム-種類-選び方"
+        "2026-12-19-屋内型トランクルーム"
+        "2026-12-19-屋外型トランクルーム"
+        "2026-12-19-宅配型トランクルーム"
+        "2026-12-19-トランクルーム-サイズ選び"
+      )
+    )
+    (dict
+      "id" "money"
+      "label" "料金・契約の実務"
+      "slugs" (slice
+        "2026-12-19-トランクルーム-安く借りる-コツ"
+        "2026-12-19-トランクルーム-契約-流れ"
+        "2026-12-19-トランクルーム-解約"
+        "2026-12-19-トランクルーム-デメリット"
+        "2026-12-19-トランクルーム-口コミ"
+        "2026-12-19-トランクルーム-防犯-空調-湿気対策"
+      )
+    )
+    (dict
+      "id" "scenes"
+      "label" "シーン別の使い方"
+      "slugs" (slice
+        "2026-12-19-トランクルーム-引っ越し"
+        "2026-12-19-トランクルーム-季節品"
+        "2026-12-19-トランクルーム-法人-テレワーク"
+        "2026-12-18-トランクルーム-東京-おすすめ"
+      )
+    )
+    (dict
+      "id" "services"
+      "label" "サービス別レビュー"
+      "slugs" (slice
+        "2026-12-17-ハローストレージ-料金-評判-キャンペーン"
+        "2026-12-19-minikura-料金-評判-使い方"
+        "2026-12-19-サマリーポケット-料金-評判-使い方"
+        "2026-12-22-スペラボ-料金-評判"
+        "2026-12-22-ドットあーるコンテナ-料金-評判"
+        "2026-12-22-スペースプラス-料金-評判"
+        "2026-12-22-宅トラ-料金-評判"
+      )
+    )
+  -}}
+  {{- $groupedSlugs := slice -}}
+  {{- range $groups -}}
+    {{- $groupedSlugs = $groupedSlugs | append .slugs -}}
+  {{- end -}}
+  {{- $others := where .Pages "File.ContentBaseName" "not in" $groupedSlugs -}}
+
+  <nav class="not-prose mt-8 flex flex-wrap gap-2 print:hidden" aria-label="記事グループへのジャンプ">
+    {{ range $groups }}
+      <a
+        href="#{{ .id }}"
+        class="rounded-full border border-neutral-300 px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-500 hover:text-primary-600 dark:border-neutral-600 dark:text-neutral-300 dark:hover:border-primary-400 dark:hover:text-primary-400"
+        >{{ .label }}</a
+      >
+    {{ end }}
+    {{ if $others }}
+      <a
+        href="#others"
+        class="rounded-full border border-neutral-300 px-4 py-1.5 text-sm text-neutral-700 transition-colors hover:border-primary-500 hover:text-primary-600 dark:border-neutral-600 dark:text-neutral-300 dark:hover:border-primary-400 dark:hover:text-primary-400"
+        >その他</a
+      >
+    {{ end }}
+  </nav>
+
+  <section>
+    {{ range $groups }}
+      <h2 id="{{ .id }}" class="mt-12 scroll-mt-8 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
+        {{ .label }}
+      </h2>
+      <hr class="w-36 border-dotted border-neutral-400" />
+      {{ range .slugs }}
+        {{ with $.Site.GetPage (printf "/posts/%s" .) }}
+          {{ partial "article-link.html" . }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+
+    {{ if $others }}
+      <h2 id="others" class="mt-12 scroll-mt-8 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300">
+        その他
+      </h2>
+      <hr class="w-36 border-dotted border-neutral-400" />
+      {{ range $others }}
+        {{ partial "article-link.html" . }}
+      {{ end }}
+    {{ end }}
+  </section>
+{{ end }}
