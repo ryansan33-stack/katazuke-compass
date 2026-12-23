@@ -14,3 +14,17 @@
     rel="stylesheet"
   />
 </noscript>
+
+{{- with .Params.faq }}
+  {{- $items := slice }}
+  {{- range . }}
+    {{- $items = $items | append (dict
+      "@type" "Question"
+      "name" (index . "q")
+      "acceptedAnswer" (dict "@type" "Answer" "text" (index . "a"))
+    ) }}
+  {{- end }}
+  <script type="application/ld+json">
+    {{ (dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $items) | jsonify | safeJS }}
+  </script>
+{{- end }}
