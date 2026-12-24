@@ -16,6 +16,18 @@ coverAlt: "青空の下に並ぶ緑色の屋外型コンテナトランクルー
 
 <!--more-->
 
+<div class="not-prose my-8 rounded-lg border border-neutral-200 bg-neutral-50 p-5 text-center dark:border-neutral-700 dark:bg-neutral-800/40">
+  <p class="mb-3 text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">PR</p>
+  <a
+    href="https://px.a8.net/svt/ejp?a8mat=4BIYCW+5TKLPU+3YJ4+609HT"
+    rel="nofollow sponsored"
+    target="_blank"
+    class="inline-block rounded-lg bg-secondary-600 px-8 py-3 font-semibold text-neutral shadow-sm transition-colors hover:bg-secondary-700"
+    >ドッとあ～るコンテナの公式サイトで料金・空き状況を見る →</a
+  >
+  <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIYCW+5TKLPU+3YJ4+609HT" alt="" style="position:absolute;" />
+</div>
+
 ## ドッとあ～るコンテナとは？基本情報
 
 | 確認項目 | 内容(執筆時点) |
@@ -87,3 +99,15 @@ coverAlt: "青空の下に並ぶ緑色の屋外型コンテナトランクルー
 - **オリコン調査では利便性評価が高い一方、施設性能・保険面の評価は相対的に低め**：対象物件の設備は個別に確認する
 
 本記事の情報は執筆時点のものです。最新の料金・キャンペーンは公式サイトでご確認のうえ、他のサービスとも比較してご自身に合った収納先を選んでください。他社との比較は[トランクルーム比較の記事]({{< ref "2026-12-17-トランクルーム-比較-おすすめ.md" >}})もあわせてご覧ください。
+
+<div class="not-prose my-8 rounded-lg border border-neutral-200 bg-neutral-50 p-5 text-center dark:border-neutral-700 dark:bg-neutral-800/40">
+  <p class="mb-3 text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">PR</p>
+  <a
+    href="https://px.a8.net/svt/ejp?a8mat=4BIYCW+5TKLPU+3YJ4+609HT"
+    rel="nofollow sponsored"
+    target="_blank"
+    class="inline-block rounded-lg bg-secondary-600 px-8 py-3 font-semibold text-neutral shadow-sm transition-colors hover:bg-secondary-700"
+    >ドッとあ～るコンテナの公式サイトを見る →</a
+  >
+  <img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIYCW+5TKLPU+3YJ4+609HT" alt="" style="position:absolute;" />
+</div>
