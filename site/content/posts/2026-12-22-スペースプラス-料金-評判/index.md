@@ -16,6 +16,18 @@ coverAlt: "赤と白の扉が並ぶ屋外型コンテナトランクルーム"
 
 <!--more-->
 
+<div class="not-prose my-8 rounded-lg border border-neutral-200 bg-neutral-50 p-5 text-center dark:border-neutral-700 dark:bg-neutral-800/40">
+  <p class="mb-3 text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">PR</p>
+  <a
+    href="https://px.a8.net/svt/ejp?a8mat=4BIYCW+5CWGS2+3GJ2+5YJRM"
+    rel="nofollow sponsored"
+    target="_blank"
+    class="inline-block rounded-lg bg-secondary-600 px-8 py-3 font-semibold text-neutral shadow-sm transition-colors hover:bg-secondary-700"
+    >スペースプラスの公式サイトで料金・空き状況を見る →</a
+  >
+  <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIYCW+5CWGS2+3GJ2+5YJRM" alt="" style="position:absolute;" />
+</div>
+
 ## スペースプラスとは？基本情報
 
 | 確認項目 | 内容(執筆時点) |
@@ -100,3 +112,15 @@ coverAlt: "赤と白の扉が並ぶ屋外型コンテナトランクルーム"
 - **口コミは件数が少なめ**：現地の管理状況を内見で確認するのが確実
 
 本記事の情報は執筆時点のものです。最新の料金・キャンペーンは公式サイトでご確認のうえ、他のサービスとも比較してご自身に合った収納先を選んでください。他社との比較は[トランクルーム比較の記事]({{< ref "2026-12-17-トランクルーム-比較-おすすめ.md" >}})もあわせてご覧ください。
+
+<div class="not-prose my-8 rounded-lg border border-neutral-200 bg-neutral-50 p-5 text-center dark:border-neutral-700 dark:bg-neutral-800/40">
+  <p class="mb-3 text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">PR</p>
+  <a
+    href="https://px.a8.net/svt/ejp?a8mat=4BIYCW+5CWGS2+3GJ2+5YJRM"
+    rel="nofollow sponsored"
+    target="_blank"
+    class="inline-block rounded-lg bg-secondary-600 px-8 py-3 font-semibold text-neutral shadow-sm transition-colors hover:bg-secondary-700"
+    >スペースプラスの公式サイトを見る →</a
+  >
+  <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIYCW+5CWGS2+3GJ2+5YJRM" alt="" style="position:absolute;" />
+</div>
